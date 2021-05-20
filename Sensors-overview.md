@@ -1,10 +1,10 @@
-## Sensors Overview
+# Sensors Overview
 
 Sensors are an essential piece of Shepherd, but they are a little niche. This page will help explain how to use and maintain the sensor code in Shepherd.
 
 On a high level, the sensors may be thought of as a black box abstraction that generates LCM messages based on real-life events. The sensor code polls the physical sensors and when a meaningful change is detected reports this via LCM to Shepherd. Likewise, the sensor code receives commands from Shepherd via LCM and changes the physical sensors accordingly.
 
-# Vocabulary
+## Vocabulary
 
 Some of the vocabulary used in the sensor code is unintuitive.
 
