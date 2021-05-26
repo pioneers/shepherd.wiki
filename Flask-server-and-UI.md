@@ -17,7 +17,7 @@ Great question! Flask is a Python web framework; basically a server with some sp
 Our Flask server, `server.py`, will serve pages from the `shepherd/templates` folder; these templates may pull in resources from the `shepherd/static` folder. 
 
 
-## Communication
+## Communication Between Shepherd and Javascript
 
 In `Shepherd.py`, messages typically should be sent with `ydl_send` to the UI target. For example:
 ```python
@@ -54,7 +54,7 @@ Here are the steps that need to be done to add a message from frontend -> Shephe
  - add listening function to `Shepherd.py`
  - add `send` call to frontend.
 
-## Pages and Templates
+## Adding New Pages
 
 If you want to add a new page, make sure to add it to the `UI_PAGES` dictionary in `Utils.py`.
 
