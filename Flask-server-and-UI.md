@@ -7,6 +7,16 @@ python3 YDL.py
 ```
 Shepherd and YDL aren't strictly necessary if you just want to test html/css/js changes. The Flask stuff is run by `server.py`.
 
+## What is Flask?
+
+Great question! Flask is a Python web framework; basically a server with some spicy bits. We mostly use it to serve html pages from a Python server, and have those pages communicate with our Python code using Flask-SocketIO. Here are the official docs: 
+ - https://flask-socketio.readthedocs.io/en/latest/
+ - https://socket.io/docs/
+ - https://flask.palletsprojects.com/en/2.0.x/tutorial/index.html (good tutorial)
+
+Our Flask server, `server.py`, will serve pages from the `shepherd/templates` folder; these templates may pull in resources from the `shepherd/static` folder. 
+
+
 ## Communication
 
 In `Shepherd.py`, messages typically should be sent with `ydl_send` to the UI target. For example:
