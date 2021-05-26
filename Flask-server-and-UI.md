@@ -16,6 +16,38 @@ Great question! Flask is a Python web framework; basically a server with some sp
 
 Our Flask server, `server.py`, will serve pages from the `shepherd/templates` folder; these templates may pull in resources from the `shepherd/static` folder. 
 
+## Adding New Pages to the UI
+
+First, make sure to add the new page to the `UI_PAGES` dictionary in `Utils.py`. Otherwise `server.py` won't know that the page exists.
+
+If you want to extend the base template (comes with a navbar and logging for websocket messages), start with this:
+```jinja
+{% extends 'base.html' %}
+{% block page_index %} number {% endblock %}
+{% block title %} example title {% endblock %}
+{% block extra_css %}
+/* you can leave this block blank, or add page-specific style rules*/
+{% endblock %}
+{% block js_content %}
+  // this function is called when the page is loaded, from base.html
+  // socket: the main socketio websocket
+  // send: a function that sends a header through the socket, and also logs it
+  function main_js_content(socket, send) {
+    //add socket listeners and javascript stuff here
+  }
+{% endblock %}
+{% block html_content %}
+<!-- add html content here -->
+{% endblock %}
+```
+Note that if you want to include this page in the navbar, you should add it to the navbar in `base.html` first, then put its index in the page_index block. Otherwise, just leave the page_index block blank.
+
+If you do not want to extend the base template, but you still want to send messages to Shepherd, make sure to send messages with the following format:
+```javascript
+socket.emit("ui-to-server", getCookie("password"), shepherd_header, json_string)
+```
+where json_string is optional.
+
 
 ## Communication Between Shepherd and Javascript
 
@@ -54,37 +86,6 @@ Here are the steps that need to be done to add a message from frontend -> Shephe
  - add listening function to `Shepherd.py`
  - add `send` call to frontend.
 
-## Adding New Pages
-
-If you want to add a new page, make sure to add it to the `UI_PAGES` dictionary in `Utils.py`.
-
-If you want to extend the base template, start with this:
-```jinja
-{% extends 'base.html' %}
-{% block page_index %} number {% endblock %}
-{% block title %} example title {% endblock %}
-{% block extra_css %}
-/* you can leave this block blank, or add page-specific style rules*/
-{% endblock %}
-{% block js_content %}
-  // this function is called when the page is loaded, from base.html
-  // socket: the main socketio websocket
-  // send: a function that sends a header through the socket, and also logs it
-  function main_js_content(socket, send) {
-    //add socket listeners and javascript stuff here
-  }
-{% endblock %}
-{% block html_content %}
-<!-- add html content here -->
-{% endblock %}
-```
-Note that if you want to include this page in the navbar, you should add it to the navbar in `base.html` first, then put its index in the page_index block. Otherwise, just leave the page_index block blank.
-
-If you do not want to extend the base template, but you still want to send messages to Shepherd, make sure to send messages with the following format:
-```javascript
-socket.emit("ui-to-server", getCookie("password"), shepherd_header, json_string)
-```
-where json_string is optional.
 
 ## More details on password protection
 
