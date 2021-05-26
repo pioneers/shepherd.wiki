@@ -1,6 +1,6 @@
 ## Running the server
 
-```
+```bash
 python3 server.py
 python3 Shepherd.py
 python3 YDL.py
@@ -10,11 +10,11 @@ Shepherd and YDL aren't strictly necessary if you just want to test html/css/js 
 ## Communication
 
 In `Shepherd.py`, messages typically should be sent with `ydl_send` to the UI target. For example:
-```
+```python
 ydl_send(YDL_TARGETS.UI, UI_HEADER.CHEESE, {"cheese_type": "mozzarella"})
 ```
 This will be forwarded through YDL to server.py, which will forward it through a websocket to all currently open UI pages. It can then be read by javascript code like:
-```
+```javascript
 socket.on('cheese', function (data) { // note that 'cheese' has to match UI_HEADER.CHEESE
   data = JSON.parse(data);
   let cheese_type = data.cheese_type;
@@ -22,11 +22,11 @@ socket.on('cheese', function (data) { // note that 'cheese' has to match UI_HEAD
 });
 ```
 In the other direction, javascript code should typically use the `send()` function provided by `base.html`. For example:
-```
+```javascript
 send('pizza', JSON.stringify({"toppings": "extra cheese"}));
 ```
 This will be forwarded through a websocket to server.py, which will forward it through YDL to `Shepherd.py`. Note that the header "pizza" must be included in `Utils.py` as `SHEPHERD_HEADER.PIZZA` or something similar. Then, if `SHEPHERD_HEADER.PIZZA` is included in the function mappings, it can be handled like:
-```
+```python
 def receive_pizza(args):
     toppings = args["toppings"]
     ...
@@ -49,7 +49,7 @@ Here are the steps that need to be done to add a message from frontend -> Shephe
 If you want to add a new page, make sure to add it to the `UI_PAGES` dictionary in `Utils.py`.
 
 If you want to extend the base template, start with this:
-```
+```jinja
 {% extends 'base.html' %}
 {% block page_index %} number {% endblock %}
 {% block title %} example title {% endblock %}
@@ -71,7 +71,7 @@ If you want to extend the base template, start with this:
 Note that if you want to include this page in the navbar, you should add it to the navbar in `base.html` first, then put it's index in the page_index block. Otherwise, just leave the page_index block blank.
 
 If you do not want to extend the base template, but you still want to send messages to Shepherd, make sure to send messages with the following format:
-```
+```javascript
 socket.emit("ui-to-server", getCookie("password"), shepherd_header, json_string)
 ```
 where json_string is optional.
