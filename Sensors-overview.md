@@ -16,7 +16,7 @@ Some of the vocabulary used in the sensor code is unintuitive.
 
 * A **sensor** is a physical light, sensor, motor, or other electronic device plugged into the Arduino. Each **sensor** will typically be 1 device in the code, however multiple parameters may be needed to fully use a sensor.
 
-![A high-level overview of the communication in sensors.py ](https://github.com/pioneers/shepherd/blob/wiki_images/wiki/high_level_sensors.png)
+![A high-level overview of the communication in sensors.py ](high_level_sensors.png)
 
 The above block diagram of the sensors system shows the major parts and how they interact:
 * [Shepherd.py](TODO). The shepherd state machine controls field elements via sensors and receives event-based updates about what is happening on the field.
