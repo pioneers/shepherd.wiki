@@ -25,15 +25,19 @@ If you want to extend the base template (comes with a navbar and logging for web
 {% extends 'base.html' %}
 {% block title %} example title {% endblock %}
 {% block extra_css %}
-/* you can leave this block blank, or add page-specific style rules*/
+<style>
+  /* you can leave this block blank, or add page-specific style rules*/
+</style>
 {% endblock %}
 {% block js_content %}
+<script>
   // this function is called when the page is loaded, from base.html
   // socket: the main socketio websocket
   // send: a function that sends a header through the socket, and also logs it
   function main_js_content(socket, send) {
     //add socket listeners and javascript stuff here
   }
+</script>
 {% endblock %}
 {% block html_content %}
 <!-- add html content here -->
