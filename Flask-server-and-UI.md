@@ -23,13 +23,11 @@ First, make sure to add the new page to the `UI_PAGES` dictionary in `Utils.py`.
 If you want to extend the base template (comes with a navbar and logging for websocket messages), start with this:
 ```jinja
 {% extends 'base.html' %}
-{% block title %} example title {% endblock %}
-{% block extra_css %}
+{% block head_content %}
+<title>Example Title</title>
 <style>
-  /* you can leave this block blank, or add page-specific style rules*/
+  /* you can delete this element, or add page-specific style rules*/
 </style>
-{% endblock %}
-{% block js_content %}
 <script>
   // this function is called when the page is loaded, from base.html
   // socket: the main socketio websocket
