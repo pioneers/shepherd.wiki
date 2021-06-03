@@ -23,7 +23,6 @@ First, make sure to add the new page to the `UI_PAGES` dictionary in `Utils.py`.
 If you want to extend the base template (comes with a navbar and logging for websocket messages), start with this:
 ```jinja
 {% extends 'base.html' %}
-{% block page_index %} number {% endblock %}
 {% block title %} example title {% endblock %}
 {% block extra_css %}
 /* you can leave this block blank, or add page-specific style rules*/
@@ -40,7 +39,7 @@ If you want to extend the base template (comes with a navbar and logging for web
 <!-- add html content here -->
 {% endblock %}
 ```
-Note that if you want to include this page in the navbar, you should add it to the navbar in `base.html` first, then put its index in the page_index block. Otherwise, just leave the page_index block blank.
+Note that if you want to include this page in the navbar, you should add it to the navbar in `base.html`.
 
 If you do not want to extend the base template, but you still want to send messages to Shepherd, make sure to send messages with the following format:
 ```javascript
