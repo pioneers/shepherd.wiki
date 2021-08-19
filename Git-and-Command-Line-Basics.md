@@ -41,8 +41,24 @@ This is an ancient text editor called `vim`/Vim. Vim was made specifically to tr
 
 Why does Git do this? Although `vim` is primarily a trap, it can also be a powerful text editor. If you're curious, and would like to join the dark side, you can learn `vim` by running the command `vimtutor`, or by trying one of these intros: [ocf](https://decal.ocf.berkeley.edu/labs/b2/#a-quick-intro-to-vim), [openvim](https://www.openvim.com/).
 
-## Workflow enhancements
+## Basic Git Workflow (TODO)
+
+This is a tutorial on git status, add, commit, pull, push
+
+## Merge Conflicts and How to Panic Appropriately (TODO)
+
+This is a tutorial on what do do if you see a merge conflict
+
+## Terminal Fun Facts (TODO)
 
 You can press `Tab` to autocomplete, or `Ctrl-R` to try to autocomplete from your history as you're typing. 
 
 Tmux might be useful.
+
+## Advanced Git Workflow (TODO)
+
+this is a tutorial on branches and checkout and maybe more stuff
+
+## How Git Works under the hood (TODO - kinda optional)
+
+This will just be a link to gitlet
