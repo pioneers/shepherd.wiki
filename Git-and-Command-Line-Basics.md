@@ -32,7 +32,7 @@ Everything you need to get started on the terminal!
 
 Sometimes if you forget the `-m "[message]"` when running `git commit`, or when running `git pull`, your terminal might suddenly throw you into a strange and unfamiliar environment that looks roughly like this:
 
-[insert screenshot]
+![a screenshot of vim](vim.png)
 
 This is an ancient text editor called `vim`/Vim. Vim was made specifically to trap unwary young students in a never-ending nightmare that thwarts the best attempts at escape. However, there's a secret passcode passed down by ancient wizards, that will let you sneak out unharmed (usually):
 1. First, press `Esc`. This will ensure you're in Vim's "normal" mode, instead of "insert" mode.
