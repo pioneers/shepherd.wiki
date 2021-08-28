@@ -1,4 +1,4 @@
-<img align="right" src="readmefigures/PiE%20Sheep.png" alt="PiE Sheep" width="86" height="135">
+<img align="right" src="PiE_Sheep.png" alt="PiE Sheep" width="86" height="135">
 
 # Shepherd Secret Hitler Onboarding
 
@@ -18,7 +18,7 @@ This will give you a copy of this repo for your own use. Only one person per gro
 
 Lastly, you will need to clone the new repo onto your computer. Copy the link at the top right of the page:
 
-![Download button](readmefigures/Download%20button.png)
+![Download button](Download_button.png)
 
 and run `git clone <link>`. You can also optionally run `TODO`
 
@@ -106,7 +106,7 @@ Shepherd is the field control software that PiE uses / maintains to get the game
 
 A typical year's Shepherd system might look like the following block diagram (don't worry, we are going to break it down):
 
-![Typical Shepherd Block Diagram](readmefigures/Typical%20Shepherd%20Block%20Diagram.png)
+![Typical Shepherd Block Diagram](Typical_Shepherd_Block_Diagram.png)
 
 So really all of Shepherd's parts fall into a few categories:
 
@@ -121,7 +121,7 @@ Shepherd is designed to run asynchronously. That means that each part of Shepher
 
 Here we have the same diagram as before, colored to show the form of communication used:
 
-![Shepherd Communication](readmefigures/Shepherd%20Communication.png)
+![Shepherd Communication](Shepherd_Communication.png)
 
 Here each of the greyed out blocks is initialized in its own thread.
 
@@ -140,7 +140,7 @@ As you've probably noticed, the main part of the state machine is Shepherd.py, h
 
 - [utils.py](https://github.com/pioneers/shepherd/blob/master/utils.py) is perhaps the most important periphery. This file first and foremost defines the targets and headers that YDL uses to tie shepherd together (more on that below). This file also defines constants that are widely used in the code, and should be easy to find / change. There are also quite a few ENUMs that are defined in Utils.py, however these are not really python enums, just unique strings that serve the same purpose. Lastly, Utils.py defines the various timers that shepherd uses.
 
-- On the subject of timers, we come to [timer.py](https://github.com/pioneers/shepherd/blob/master/timer.py). This file contains a class Timer, which takes a `timer_type` enum from Utils.py, and creates a new timer object that can be later initialized with a duration using `timer.start_timer(durration)`. You can check if these timers are still running using the `timer.is_running()` function, as well as reset them with `timer.reset()` or `Timer.reset_all()`. Each of these timer instances will spawn a new thread, so that they can run un-interrupted, and if specified they will send an YDL message when they finish.
+- On the subject of timers, we come to [timer.py](https://github.com/pioneers/shepherd/blob/master/timer.py). This file contains a class Timer, which takes a `timer_type` enum from Utils.py, and creates a new timer object that can be later initialized with a duration using `timer.start_timer(duration)`. You can check if these timers are still running using the `timer.is_running()` function, as well as reset them with `timer.reset()` or `Timer.reset_all()`. Each of these timer instances will spawn a new thread, so that they can run un-interrupted, and if specified they will send an YDL message when they finish.
 
   The timer type enum in Utils.py is a dictionary with the following arguments:
 
@@ -183,7 +183,7 @@ YDL is used to send messages asynchronously throughout the shepherd backend. We 
 
 - in Shepherd.py, this dispatching code uses dictionaries to map the YDL message to a function, which is then called. This method is not needed for the other smaller and simpler server files.
 
-![YDL Diagram](readmefigures/YDL%20Diagram.png)
+![YDL Diagram](YDL_Diagram.png)
 
 A YDL message is structured as a target, then a header, and then a body of arguments, which is typically a dictionary. YDL message:
 
@@ -210,7 +210,7 @@ That was a ton of information to handle, so in order to bring you up to speed, w
 
 To begin with, the version of Shepherd we will be using for this project has been stripped down to just the bare essentials:
 
-![Shepherd Onboarding Block Diagram](readmefigures/Shepherd%20Onboarding%20Block%20Diagram.png)
+![Shepherd Onboarding Block Diagram](readmefigures/Shepherd_Onboarding_Block_Diagram.png)
 
 Phew! That's a lot easier to look at. Here we have just a state machine, a single server, and a single front-end webpage.
 
