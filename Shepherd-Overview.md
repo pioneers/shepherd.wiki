@@ -1,99 +1,4 @@
 <img align="right" src="PiE_Sheep.png" alt="PiE Sheep" width="86" height="135">
-
-# Shepherd Secret Hitler Onboarding
-
-Join the liberals and discover the wolves in sheep's clothing, or help the fascists pull the wool over everyone's eyes!
-
-### Getting Started
-
-Hopefully you have been to the git tutorial by now. If you haven't, please talk to Sam or Jon!
-
-First you need to fork this repository. You will do this by clicking on fork in the upper right corner of github.
-
-![Fork button](Fork_button.png)
-
-This will give you a copy of this repo for your own use. Only one person per group needs to fork this repo. Next you will need to add your partner(s) to your repo, which you can do by clicking on settings at the top bar of your newly created repo, going to manage access, and adding collaborators.
-
-![Fork button](Settings_button.png)
-
-Lastly, you will need to clone the new repo onto your computer. Copy the link at the top right of the page:
-
-![Download button](Download_button.png)
-
-and run `git clone <link>`. You can also optionally run `TODO`
-
-## About the Project
-
-Welcome to Sheep-ret (Secret?) Hitler! You will be implementing a web version of the party game Secret Hitler that mimics Shepherd's infrastructure.
-
-If you haven't already played IRL, you should first acquaint yourself with the [rules](https://secrethitler.com/assets/Secret_Hitler_Rules.pdf) of the game.
-
-You will be writing code in three files: Shepherd.py, server.py and templates/game.html. In order for the game to fully operate, you will have to implement parts of the following functions. We have broken these down into three phases and recommend completing each phase separately, but you are free to move around.
-
-1. Shepherd.py
-   1. `start_game`
-   2. `player_joined_ongoing_game`
-   3. `to_chancellor`
-   4. `receive_vote`
-   5. `president_discarded`
-   6. `investigate_player`
-   7. `call_special_election`
-2. server.py
-   1. `player_voted`
-   2. `president_discarded`
-3. templates/game.html
-   1. `chancellor_request`
-   2. `chancellorVoteYes` and `chancellorVoteNo`
-
-### Phase 1
-
-**Shepherd.py**
-
-1. `start_game`
-2. `player_joined_ongoing_game`
-3. `to_chancellor`
-
-**templates/game.html**
-
-1. `socket.on chancellor_request`
-2. `chancellorVoteYes and chancellorVoteNo`
-
-After you have completed this phase, you should be able to start a game and the chancellor should be able to vote!
-
-### Phase 2
-
-**server.py**
-
-1. `player_voted`
-2. `president_discarded`
-
-**templates/game.html**
-
-3. `display_player_buttons`
-
-**Shepherd.py**
-
-4. `receive_vote`
-5. `president_discarded`
-6. `investigate_player`
-
-### Phase 3
-
-7. `call_special_election`
-
-## General Tips and Instructions
-
-To run the game, enter `python3 server.py` in the terminal. You should see the messages
-
-```
-# Pseudo-LCM: channel lcm_target_server registered
-# Pseudo-LCM: channel lcm_target_shepherd registered
-```
-
-which mean that the Pseudo-LCM is up and running! Go to localhost:5000 in the browser to play your game!
-
-To debug your code, use `print` statements in `.py` files, which display in the terminal, or `console.log` statements in `.html` files, which you can view in your browser using `right click -> Inspect`. `Shepherd.py` also prints information about the game state in the terminal whenever it receives a header, which you can change in the `diagnostics` function.
-
 ## About Shepherd
 
 ### Welcome to Shepherd
@@ -131,7 +36,7 @@ Here each of the greyed out blocks is initialized in its own thread.
 
 - Green lines represent communication via SocketIO and Proto Buffs, which is similar in functionality to JSON but is much lighter weight. SocketIO is used to pack these protobufs into tcp packets to send to the robots.
 - Orange lines represent communication via SocketIO and JSON. We use these two libraries to communicate with other computers on the internet (or often just on the same WIFI network).
-- Blue lines represent communication via the serial ports of the computer. This is used to communicate with [Arduinos](https://en.m.wikipedia.org/wiki/Arduino), which we use to power our field sensors. We use the runtime-maintained dev_handler and lowcar projects to handle this communication, and those cython files are wrapped by our python sensors_interface.py. In a nutshell, a lowcar message can be sent between an arduino and shepherd to update the value of a variable on the arduino, or report a value.
+- Blue lines represent communication via the serial ports of the computer. This is used to communicate with [Arduinos](https://en.m.wikipedia.org/wiki/Arduino), which we use to power our field sensors. We use the runtime-maintained dev_handler and lowcar projects to handle this communication, and those python files are wrapped by our python sensors_interface.py. In a nutshell, a lowcar message can be sent between an arduino and shepherd to update the value of a variable on the arduino, or report a value.
 - Black lines represent communication via a function call. This means that the two blocks shown are not running in separate threads and can simply be called / data returned normally.
 
 Now, we are going to dive a little into the nitty gritty of how the state machine works. Feel free to skip to the next section.
@@ -201,19 +106,3 @@ ydl_send(*SCOREBOARD_HEADER.STAGE("stage"=GAME_STATE))
 ```
 
 It is important to use an appropriate header, and to name all the arguments in the header with the correct name.
-
-## Shepherd Onboarding Project
-
-That was a ton of information to handle, so in order to bring you up to speed, we are going to have you use the Shepherd framework to implement the game [Secret Hitler](https://secrethitler.com), [rules](https://secrethitler.com/assets/Secret_Hitler_rules.pdf), while using a much simpler version of Shepherd.
-
-### Shepherd Changes
-
-To begin with, the version of Shepherd we will be using for this project has been stripped down to just the bare essentials:
-
-![Shepherd Onboarding Block Diagram](readmefigures/Shepherd_Onboarding_Block_Diagram.png)
-
-Phew! That's a lot easier to look at. Here we have just a state machine, a single server, and a single front-end webpage.
-
-### Credit
-
-Secret Hitler is not our creation! That credit goes to Mike, Tommy, Max, and Mac at [secrethitler.com](https://secrethitler.com). We are making no attempt to make money from the game, and our work falls under the original Creative Commons License (BY-NC-SA 4.0) that the game was released with. You can find that license [here](https://CreativeCommons.org/licenses/by-nc-sa/4.0/legalcode).
