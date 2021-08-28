@@ -10,11 +10,11 @@ Hopefully you have been to the git tutorial by now. If you haven't, please talk 
 
 First you need to fork this repository. You will do this by clicking on fork in the upper right corner of github.
 
-![Fork button](readmefigures/Fork%20button.png)
+![Fork button](20button.png)
 
 This will give you a copy of this repo for your own use. Only one person per group needs to fork this repo. Next you will need to add your partner(s) to your repo, which you can do by clicking on settings at the top bar of your newly created repo, going to manage access, and adding collaborators.
 
-![Fork button](readmefigures/Settings%20button.png)
+![Fork button](20button.png)
 
 Lastly, you will need to clone the new repo onto your computer. Copy the link at the top right of the page:
 
