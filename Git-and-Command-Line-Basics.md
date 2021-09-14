@@ -41,9 +41,50 @@ This is an ancient text editor called `vim`/Vim. Vim was made specifically to tr
 
 Why does Git do this? Although `vim` is primarily a trap, it can also be a powerful text editor. If you're curious, and would like to join the dark side, you can learn `vim` by running the command `vimtutor`, or by trying one of these intros: [ocf](https://decal.ocf.berkeley.edu/labs/b2/#a-quick-intro-to-vim), [openvim](https://www.openvim.com/).
 
-## Basic Git Workflow (TODO)
+## Basic Git Workflows
 
-This is a tutorial on git status, add, commit, pull, push
+
+### Dolly the Sheep (Cloning a repository) 
+
+When you first start working on a project, often all the code will be in a repository on Github (for example, the [Shepherd repo](https://github.com/pioneers/shepherd)). How do you get it onto your own computer so you can edit it?
+
+This process is called _cloning_ a repo. In your terminal, `cd` into the folder where you want to store your copy of the repo. For example, if I wanted to clone Shepherd, I would run
+```
+cd Documents/pie
+```
+since I want my copy of the Shepherd repo to be the folder `Documents/pie/shepherd`. Now, go to your repository on Github, and look for the green button that says "Code". [TODO: insert image] Click it, and copy the url it gives you. Now you can run the clone command:
+```
+git clone https://github.com/pioneers/shepherd.git
+```
+(replacing the url above with the url that you copied). If all goes well, a new folder should appear, with your copy of the repo. Congratulations! You can now start working in your local copy.
+
+### Saving/Uploading changes
+
+Git will not automatically back up your changes, or upload them to Github. So how do we do that?
+
+First run `git status` in your local repository. It should give an output similar to this:
+[TODO: insert image]
+
+The red lines (`modified:`) are the files that got changed since the last backup/commit. Make sure they are files that you really intended to change! It's also a good idea to review changed files (either with `git diff`, or manually by comparing them with what's on Github) before moving on.
+
+Next, `git add` all your files. You can do this one-by-one (best practice), or you can live life on the edge and use `git add .` to add all files in the current folder. Run `git status` again to make sure everything that you wanted to add is added:
+[TODO: insert image]
+
+Now, run `git commit -m "I like cheese"`, replacing "I like cheese" with a descriptive message about what you did. This message will remain on Github until the end of time, so if you ever wanted to make a mark on history, now is your chance. If all goes well, everything should be clean when you run `git status` again:
+[TODO: insert image]
+
+Finally, upload your changes to Github by running `git push`. If you see your changes appear on Github, congratulations! You've successfully created and uploaded a commit.
+
+### Downloading Other People's Changes
+
+First, run `git status` to see if you have changes to be committed. If so, commit your changes (refer to previous section), and then continue.
+
+With your status clear, run `git pull`. There are 3 possible outcomes for this command:
+1. It could just work. Congrats!
+2. It could attempt to trap you in Vim. See the section "Exiting Vim"
+3. It could have a "merge conflict". See the section "Merge Conflicts and How to Panic Appropriately".
+
+If all went well, your local repo should now be up-to-date with the remote. At this point, you can optionally run `git status` to make sure everything is good, and/or `git push` if you made any commits in the process of pulling. 
 
 ## Merge Conflicts and How to Panic Appropriately (TODO)
 
@@ -61,4 +102,4 @@ this is a tutorial on branches and checkout and maybe more stuff
 
 ## How Git Works under the hood (TODO - kinda optional)
 
-This will just be a link to gitlet
+https://sp21.datastructur.es/materials/proj/proj2/proj2 
