@@ -52,7 +52,11 @@ This process is called _cloning_ a repo. In your terminal, `cd` into the folder 
 ```
 cd Documents/pie
 ```
-since I want my copy of the Shepherd repo to be the folder `Documents/pie/shepherd`. Now, go to your repository on Github, and look for the green button that says "Code". [TODO: insert image] Click it, and copy the url it gives you. Now you can run the clone command:
+since I want my copy of the Shepherd repo to be the folder `Documents/pie/shepherd`. Now, go to your repository on Github, and look for the green button that says "Code": 
+
+![code button](Download_button.png)
+
+Click it, and copy the url it gives you. Now you can run the clone command:
 ```
 git clone https://github.com/pioneers/shepherd.git
 ```
@@ -63,15 +67,15 @@ git clone https://github.com/pioneers/shepherd.git
 Git will not automatically back up your changes, or upload them to Github. So how do we do that?
 
 First run `git status` in your local repository. It should give an output similar to this:
-[TODO: insert image]
+![status with unstaged modified files](git_status_red.png)
 
 The red lines (`modified:`) are the files that got changed since the last backup/commit. Make sure they are files that you really intended to change! It's also a good idea to review changed files (either with `git diff`, or manually by comparing them with what's on Github) before moving on.
 
 Next, `git add` all your files. You can do this one-by-one (best practice), or you can live life on the edge and use `git add .` to add all files in the current folder. Run `git status` again to make sure everything that you wanted to add is added:
-[TODO: insert image]
+![status with staged modified files](git_status_green.png)
 
 Now, run `git commit -m "I like cheese"`, replacing "I like cheese" with a descriptive message about what you did. This message will remain on Github until the end of time, so if you ever wanted to make a mark on history, now is your chance. If all goes well, everything should be clean when you run `git status` again:
-[TODO: insert image]
+![clean status](git_status_clean.png)
 
 Finally, upload your changes to Github by running `git push`. If you see your changes appear on Github, congratulations! You've successfully created and uploaded a commit.
 
@@ -88,13 +92,21 @@ If all went well, your local repo should now be up-to-date with the remote. At t
 
 ## Merge Conflicts and How to Panic Appropriately (TODO)
 
-This is a tutorial on what do do if you see a merge conflict
+This is a tutorial on what to do if you see a merge conflict.
+1. Throw your computer out the window
+2. Eat cheese
 
 ## Terminal Fun Facts (TODO)
 
-You can press `Tab` to autocomplete, or `Ctrl-R` to try to autocomplete from your history as you're typing. 
-
-Tmux might be useful.
+ - Ctrl-C/Cmd-C is used to "kill" a long-running process.
+ - Ctrl-D/Cmd-D is use to exit an environment, such as a python interpreter, an ssh session, or the terminal itself.
+ - Ctrl-Shift-C/Cmd-Shift-C is copy
+ - Ctrl-Shift-V/Cmd-Shift-V is paste
+ - Ctrl-A/Cmd-A will bring your cursor to the beginning of the line
+ - `clear` will clear your terminal window
+ - You can press `Tab` to autocomplete, 
+ - You can press `Ctrl-R` to try to autocomplete from your history as you're typing. 
+ - `history | tail -n 10` will print the last 10 commands you ran
 
 ## Advanced Git Workflow (TODO)
 
