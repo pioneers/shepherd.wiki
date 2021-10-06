@@ -97,14 +97,13 @@ This is a tutorial on what to do if you see a merge conflict.
 2. Eat cheese
 
 ## Terminal Fun Facts (TODO)
-
- - Ctrl-C/Cmd-C is used to "kill" a long-running process.
- - Ctrl-D/Cmd-D is use to exit an environment, such as a python interpreter, an ssh session, or the terminal itself.
- - Ctrl-Shift-C/Cmd-Shift-C is copy
- - Ctrl-Shift-V/Cmd-Shift-V is paste
- - Ctrl-A/Cmd-A will bring your cursor to the beginning of the line
+ - Mice/touchpads don't really work on the terminal. Do everything with your keyboard.
+ - If you start typing a file/folder name, you can press `Tab` to autocomplete. 
+ - Ctrl-C is used to "kill" a long-running process.
+ - Ctrl-D is use to exit an environment, such as a python interpreter, an ssh session, or the terminal itself.
+ - Copy-pasting: Mac: works like normal. Linux: use Ctrl-Shift-C/Ctrl-Shift-V. Windows: shift-insert?
+ - Ctrl-A will bring your cursor to the beginning of the line
  - `clear` will clear your terminal window
- - You can press `Tab` to autocomplete, 
  - You can press `Ctrl-R` to try to autocomplete from your history as you're typing. 
  - `history | tail -n 10` will print the last 10 commands you ran
 
